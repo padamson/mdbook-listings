@@ -251,10 +251,6 @@ criteria = "safe-to-deploy"
 version = "0.12.1"
 criteria = "safe-to-run"
 
-[[exemptions.pin-project-lite]]
-version = "0.2.17"
-criteria = "safe-to-deploy"
-
 [[exemptions.pkg-config]]
 version = "0.3.33"
 criteria = "safe-to-deploy"
@@ -317,10 +313,6 @@ criteria = "safe-to-deploy"
 
 [[exemptions.security-framework-sys]]
 version = "2.17.0"
-criteria = "safe-to-deploy"
-
-[[exemptions.serde_core]]
-version = "1.0.229"
 criteria = "safe-to-deploy"
 
 [[exemptions.sha1]]

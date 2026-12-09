@@ -254,6 +254,11 @@ user-id = 6743
 user-login = "epage"
 user-name = "Ed Page"
 
+[[publisher.pin-project-lite]]
+version = "0.2.19"
+when = "2026-12-02"
+trusted-publisher = "github:taiki-e/pin-project-lite"
+
 [[publisher.playwright-rs]]
 version = "0.20.1"
 when = "2026-10-17"
@@ -347,15 +352,22 @@ user-login = "Amanieu"
 user-name = "Amanieu d'Antras"
 
 [[publisher.serde]]
-version = "1.0.229"
-when = "2026-07-18"
+version = "1.0.230"
+when = "2026-12-08"
+user-id = 3618
+user-login = "dtolnay"
+user-name = "David Tolnay"
+
+[[publisher.serde_core]]
+version = "1.0.230"
+when = "2026-12-08"
 user-id = 3618
 user-login = "dtolnay"
 user-name = "David Tolnay"
 
 [[publisher.serde_derive]]
-version = "1.0.229"
-when = "2026-07-18"
+version = "1.0.230"
+when = "2026-12-08"
 user-id = 3618
 user-login = "dtolnay"
 user-name = "David Tolnay"
