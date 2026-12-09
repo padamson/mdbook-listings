@@ -49,6 +49,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
   newline after it, the HTML build dropped the fence's last backtick, so
   the code block never closed and swallowed the badges after it.
 
+### Security
+- **serde_json 1.0.157** in `Cargo.lock`, for RUSTSEC-2026-0649
+  (deserializing a `RawValue` from a `Map` skips validation),
+  RUSTSEC-2026-0650 (stack overflow parsing a crafted `Value`), and
+  RUSTSEC-2026-0659 (a non-UTF-8 error message from a `bool` map key). The
+  only JSON mdbook-listings reads is the book mdbook passes it on stdin,
+  built from the author's own sources, so no release was exposed; the bump
+  clears all three advisories for `cargo install --locked`.
+
 ## [0.3.0] - 2026-11-02
 
 Listings fit the page they are on, and the preprocessor reads a chapter
