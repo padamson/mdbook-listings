@@ -11,7 +11,7 @@ description: >-
   with its sources.
 license: MIT OR Apache-2.0
 metadata:
-  version: "0.1.38"
+  version: "0.1.39"
 ---
 
 # Authoring with mdbook-listings
@@ -205,15 +205,21 @@ listing-wrap = true               # wrap long lines instead of scrolling (HTML)
 ## Authoritative sources
 
 This skill captures the **stable interface**. The installed binary may be
-older or newer than the plugin — directive and config availability can
+older or newer than this skill — directive and config availability can
 differ by version — so when this doc and the tool disagree, the tool wins.
-Its own help never drifts, and `--version` identifies the exact build:
+Its own help never drifts, and `--version` identifies the build:
 
 ```bash
 mdbook-listings --version
 mdbook-listings --help
 mdbook-listings <subcommand> --help
 ```
+
+A bare version (`mdbook-listings 0.3.0`) is that release. Any other build
+names the commit it was built from (`0.3.0 (abc1234)`), marked `-dirty`
+when its sources had uncommitted edits (`0.3.0 (abc1234-dirty)`). A build
+from a tree with no readable git history prints `0.3.0 (commit unknown)`:
+it is not the release, but which commit it is cannot be told.
 
 For depth beyond what's here, read [references/cli.md](references/cli.md),
 [references/directives.md](references/directives.md), and

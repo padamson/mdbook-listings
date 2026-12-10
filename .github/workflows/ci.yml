@@ -426,15 +426,18 @@ jobs:
         run: cargo build --release --bin mdbook-listings --target ${{ matrix.target }} --verbose
 
       # build.rs prints the bare version only when it sees the release tag
-      # at HEAD, and no test can see what the shipped binary prints. One
-      # leg is enough: the check is of build.rs reading the tagged checkout,
-      # which is the same on every target.
+      # at HEAD and no edits to the sources, and no test can see what the
+      # shipped binary prints. Every leg, since each runner has its own git
+      # and checkout settings; the x86_64 macOS binary runs on its arm64
+      # runner through Rosetta.
       - name: Check the release binary reports the bare version
-        if: matrix.target == 'x86_64-unknown-linux-gnu'
+        shell: bash
         env:
           VERSION: ${{ steps.get_version.outputs.version }}
         run: |
-          got=$("target/${{ matrix.target }}/release/mdbook-listings" --version)
+          ext=""
+          if [ "$RUNNER_OS" = Windows ]; then ext=.exe; fi
+          got=$("target/${{ matrix.target }}/release/mdbook-listings$ext" --version)
           want="mdbook-listings $VERSION"
           if [ "$got" != "$want" ]; then
             echo "::error::--version printed '$got', expected '$want'"

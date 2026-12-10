@@ -32,18 +32,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
   that names a label from another chapter's listing (or from a listing
   the chapter no longer includes). `verify` passed such a book; it now
   reports each one with the build's message, at its chapter and line.
-- **`--version` names the right build in more cases.** A release
-  tagged `v<version>` prints the bare version even when another tag
-  (annotated or not) sits on the same commit. A copy built inside some
-  other repository, a vendored crate or a home directory kept in git,
-  prints the bare version instead of that repository's commit. A build
-  after `git gc` packs the refs picks up the next commit, and a build in
-  a worktree no longer recompiles the crate every time. A checkout where
-  git cannot read HEAD warns at build time instead of quietly printing
-  what looks like a release, and the next build that can read it gets the
-  commit. One case still prints the commit on a release: `cargo install
-  --git <repo> --tag v<version>`, because cargo's checkout carries no
-  tags to tell the build it is one.
+- **The bare `--version` now means the release.** It prints only for a
+  crates.io install and for a clean checkout of the `v<version>` tag,
+  `cargo install --git <repo> --tag v<version>` included (that one used to
+  print the commit). Every other build names its commit, now marked
+  `-dirty` when the sources had uncommitted edits or new untracked files.
+  A tree with no `.git` (a ZIP download, a vendored git dependency), or a
+  checkout git cannot read, prints `(commit unknown)`; both used to print
+  the bare version. The release is still found when another tag sits on
+  its commit, and the commit is picked up after `git gc` and in a
+  reftable repository. A copy built inside some other repository (with no
+  `.git` of its own, or one that is not a repository), or by cargo run
+  from another repository's git hook, no longer reports that repository's
+  commit. A build in a linked worktree no longer recompiles the crate
+  every time. One case depends on cargo's cache:
+  `cargo install --git <repo>` from a branch whose head is the release
+  commit prints the commit, unless an earlier `--tag` install fetched the
+  tag.
 - **A chapter that ends on a listing with callouts keeps its closing
   fence.** When the chapter's last line was the closing fence, with no
   newline after it, the HTML build dropped the fence's last backtick, so
