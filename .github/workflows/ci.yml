@@ -13,6 +13,8 @@ on:
 env:
   CARGO_TERM_COLOR: always
   RUST_BACKTRACE: 1
+  # No updater watches this; the toolchain audit prints the latest release.
+  MDBOOK_TYPST_PDF_VERSION: 0.8.0
 
 # Read-only by default; every job that needs to write says so itself.
 # Without this, the MSRV, test and e2e jobs -- which run third-party build
@@ -211,32 +213,15 @@ jobs:
           tool: mdbook@${{ steps.mdbook.outputs.version }}
           fallback: none
 
-      - name: Resolve mdbook-typst-pdf fork SHA
-        # SHA-pin the install so a transient upstream regression on the
-        # fork branch surfaces on the SAME commit it landed on, not
-        # whenever the runner's cargo cache happens to miss.
-        id: typst-pdf-sha
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          SHA=$(gh api repos/padamson/mdbook-typst-pdf/commits/fix/dynamic-fence-length --jq .sha)
-          echo "sha=$SHA" >> $GITHUB_OUTPUT
-
-      - name: Install mdbook-typst-pdf (padamson fork — dynamic fence-length fix)
-        # Stock mdbook-typst-pdf uses a fixed 4-backtick wrapper fence
-        # that breaks on diff content containing 4-backtick string
-        # literals. The fork branch scans body content for the longest
-        # backtick run and uses ≥max+1 backticks for the wrapper.
-        # Pinned here until the upstream PR merges + a new release ships.
-        # --force always overwrites the cached binary (no `command -v`
-        # short-circuit, which would let a stock-release binary from a
-        # prior run silently shadow the fork install). --locked uses
-        # the fork's Cargo.lock so transitive resolution doesn't drift
-        # across runs (otherwise crates.io updates between runs can
-        # pick versions that won't compile on the runner's Rust).
-        run: cargo install --git https://github.com/padamson/mdbook-typst-pdf --rev ${{ steps.typst-pdf-sha.outputs.sha }} --locked --force
+      # install-action's manifest has no mdbook-typst-pdf, so it installs
+      # from crates.io at the pin in this workflow's env block. --force
+      # replaces whatever binary rust-cache restored into ~/.cargo/bin.
+      - name: Install mdbook-typst-pdf
+        run: cargo install mdbook-typst-pdf --version ${{ env.MDBOOK_TYPST_PDF_VERSION }} --locked --force
 
       - name: Resolve mdbook-admonish fork SHA
+        # SHA-pin the install so a regression on the fork branch shows up
+        # on the commit it landed on, not whenever the cargo cache misses.
         id: admonish-sha
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -247,7 +232,7 @@ jobs:
       - name: Install mdbook-admonish (padamson fork — mdbook-0.5 compat)
         # Stock mdbook-admonish on crates.io isn't mdbook-0.5 compatible
         # yet; tracking upstream PR tommilligan/mdbook-admonish#235.
-        # SHA-pinned + --locked same as the typst-pdf install above.
+        # --locked builds against the fork's own Cargo.lock.
         run: cargo install --git https://github.com/padamson/mdbook-admonish --rev ${{ steps.admonish-sha.outputs.sha }} --locked --force
 
       - name: Refresh mdbook-admonish assets

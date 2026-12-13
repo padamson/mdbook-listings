@@ -129,8 +129,7 @@ The book at `book/` uses three preprocessors (mdbook itself,
 ```bash
 # One-time setup:
 cargo install mdbook --locked
-cargo install --git https://github.com/padamson/mdbook-typst-pdf \
-  --branch fix/dynamic-fence-length --force    # until upstream catches up
+cargo install mdbook-typst-pdf --version 0.8.0 --locked --force   # CI's pin
 cargo install --git https://github.com/padamson/mdbook-admonish \
   --branch feat/mdbook-0.5-compat --force      # until upstream catches up
 cargo install --path . --locked --force         # our own crate
