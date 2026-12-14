@@ -14,7 +14,10 @@ real and the prose keyed to it:
 
 - **Freeze** a source file under a tag and embed it with mdbook's
   `{{#include}}`, so a chapter shows a stable snapshot even as the code
-  evolves, inside a list item as readily as between paragraphs.
+  evolves, inside a list item as readily as between paragraphs. When the
+  code changes, `freeze --force --update-refs` moves the line ranges and
+  annotations that point into the snapshot along with it, and `remove`
+  retires a listing once no chapter uses it.
 - **Diff** two frozen tags inline with `{{#diff a b}}` to show how a
   listing changed between slices, and annotate the diff from a sidecar
   without editing either file.
@@ -40,8 +43,9 @@ real and the prose keyed to it:
   `freeze --source-url` the path links to the file at the commit it was
   frozen from.
 - **Verify** in CI — `mdbook-listings verify` fails the build if a frozen
-  snapshot was tampered with, a reference doesn't resolve, or a directive
-  sits where its code block can't render, and warns on the quieter slips:
+  snapshot was tampered with, a reference doesn't resolve, a callout
+  citation names a listing its chapter doesn't show, or a directive sits
+  where its code block can't render, and warns on the quieter slips:
   an annotation no prose picks up, a slice that cuts off the line it
   annotates, an argument that will never render.
 

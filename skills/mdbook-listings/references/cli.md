@@ -161,7 +161,7 @@ Errors (any one exits non-zero):
 7. Every `{{#callout <label>}}` in a chapter `SUMMARY.md` lists names a
    callout that a listing in that chapter defines, inline or in a sidecar.
    The build looks nowhere else, so citing a label from another chapter's
-   listing fails it. (Not checked in 0.3.0 and earlier, where only the
+   listing fails it. (Not checked before 0.4.0, where only the
    build catches it.)
 
 Warnings (reported on stderr, exit stays 0):
@@ -192,7 +192,7 @@ Warnings (reported on stderr, exit stays 0):
 mdbook-listings remove <TAG> [--book-root <BOOK_ROOT>]
 ```
 
-(Added after 0.3.0. On 0.3.0 itself the subcommand does not exist.)
+(Added in 0.4.0. Earlier releases do not have the subcommand.)
 
 Retires a listing the book no longer uses, such as one whose source file
 was deleted. It drops the tag's `[[listing]]` record from `listings.toml`,

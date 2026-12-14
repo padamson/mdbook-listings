@@ -5,6 +5,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-13
+
+A frozen listing can change or go away without hand edits. A forced
+re-freeze finds every line range and sidecar line that points into the
+old bytes and carries it to the new ones, and `remove` retires a listing
+and its files once no chapter uses it. `verify` now checks callout
+citations the way the build does, and `--version` tells the release apart
+from every other build.
+
+**What changes for an existing book.** One thing renders differently
+without an edit: a chapter that ends on the closing fence of a listing
+with callouts, with no newline after it, now closes that code block and
+shows its badges, where it used to swallow them. `verify` now fails a
+book with a `{{#callout}}` citation that names a label from a listing
+its chapter does not show; `mdbook build` already refused that book. Two
+changes reach scripts rather than pages: `freeze --force` writes nothing
+while a line range or sidecar line into the listing would move, until
+the script adds `--update-refs`, and `--version` prints the bare version
+only for the release, so a script reading it from any other build sees a
+commit or `(commit unknown)` after it.
+
 ### Added
 - **`remove <tag>` retires a listing.** It drops the record from
   `listings.toml`, deletes the frozen file, and deletes any callout
@@ -575,6 +596,7 @@ primitives and a verification gate (each is a user-story chapter in the
 - Claude Code plugin (marketplace + bundled skill) giving an agent a
   current reference for the CLI and directive syntax while authoring.
 
+[0.4.0]: https://github.com/padamson/mdbook-listings/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/padamson/mdbook-listings/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/padamson/mdbook-listings/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/padamson/mdbook-listings/compare/v0.2.0...v0.2.1

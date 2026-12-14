@@ -11,7 +11,7 @@ description: >-
   with its sources.
 license: MIT OR Apache-2.0
 metadata:
-  version: "0.1.39"
+  version: "0.1.40"
 ---
 
 # Authoring with mdbook-listings
@@ -215,10 +215,10 @@ mdbook-listings --help
 mdbook-listings <subcommand> --help
 ```
 
-A bare version (`mdbook-listings 0.3.0`) is that release. Any other build
-names the commit it was built from (`0.3.0 (abc1234)`), marked `-dirty`
-when its sources had uncommitted edits (`0.3.0 (abc1234-dirty)`). A build
-from a tree with no readable git history prints `0.3.0 (commit unknown)`:
+A bare version (`mdbook-listings 0.4.0`) is that release. Any other build
+names the commit it was built from (`0.4.0 (abc1234)`), marked `-dirty`
+when its sources had uncommitted edits (`0.4.0 (abc1234-dirty)`). A build
+from a tree with no readable git history prints `0.4.0 (commit unknown)`:
 it is not the release, but which commit it is cannot be told.
 
 For depth beyond what's here, read [references/cli.md](references/cli.md),
