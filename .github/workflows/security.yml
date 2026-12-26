@@ -21,16 +21,16 @@ permissions:
 
 jobs:
   supply-chain:
-    uses: padamson/rust-ci-workflows/.github/workflows/supply-chain.yml@07d9be408f21f565a66488d6931b1a39b3f872e0 # v0.2.0
+    uses: padamson/rust-ci-workflows/.github/workflows/supply-chain.yml@89ca2bda276c0afac57ae84c5354eb3e981c95e8 # v0.5.0
 
   semver-preview:
-    uses: padamson/rust-ci-workflows/.github/workflows/semver-preview.yml@07d9be408f21f565a66488d6931b1a39b3f872e0 # v0.2.0
+    uses: padamson/rust-ci-workflows/.github/workflows/semver-preview.yml@89ca2bda276c0afac57ae84c5354eb3e981c95e8 # v0.5.0
 
   # The weekly schedule runs the full sweep (about two hours unsharded).
   # `.cargo/mutants.toml` filters out the browser and PDF test binaries, so
   # no mutant launches a browser, and the variable below keeps
   # playwright-rs's build script from fetching a driver nothing here uses.
   mutation:
-    uses: padamson/rust-ci-workflows/.github/workflows/mutation.yml@07d9be408f21f565a66488d6931b1a39b3f872e0 # v0.2.0
+    uses: padamson/rust-ci-workflows/.github/workflows/mutation.yml@89ca2bda276c0afac57ae84c5354eb3e981c95e8 # v0.5.0
     with:
       setup: echo "PLAYWRIGHT_SKIP_DRIVER_DOWNLOAD=1" >> "$GITHUB_ENV"
